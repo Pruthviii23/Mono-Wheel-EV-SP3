@@ -79,6 +79,44 @@ a.pilot:hover:not(.pending){border-color:var(--cyan);box-shadow:0 0 28px rgba(12
 a.pilot:hover:not(.pending) .av{border-color:var(--cyan);box-shadow:0 0 22px var(--cyan)}
 a.pilot.pending{cursor:default}a.pilot.pending .go{color:var(--dim)}
 
+/* flying image */
+.fly .hero-bike,.fly #aboutImg,.fly #bpImg{visibility:hidden;animation:none}
+.slot{width:100%}
+#flyer{position:fixed;left:0;top:0;z-index:2;pointer-events:none;display:none;perspective:1400px;will-change:transform}
+.fly #flyer{display:block}
+#flyer .L{position:absolute;inset:0;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
+#flyer .L img{width:100%;height:100%;object-fit:cover;display:block}
+#flyer .L[data-k=hero]{filter:drop-shadow(0 0 60px rgba(255,31,61,.5))}
+#flyer .L[data-k=hero] img{-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 66% at 50% 52%,#000 62%,transparent 100%)}
+#flyer .L[data-k=top] img{filter:grayscale(1) contrast(1.15) brightness(.9) sepia(1) hue-rotate(150deg) saturate(3)}
+#flyer .streak{position:absolute;left:96%;top:28%;width:70%;height:44%;opacity:0;
+  background:repeating-linear-gradient(0deg,rgba(255,31,61,.9) 0 2px,transparent 2px 13px);
+  -webkit-mask:linear-gradient(to right,#000,transparent);mask:linear-gradient(to right,#000,transparent)}
+.bp-img .tick{z-index:3}
+.split{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:44px;align-items:start;margin-top:40px}
+.split.rev{grid-template-columns:1fr minmax(260px,400px)}
+.split.herow{grid-template-columns:1fr minmax(300px,520px)}
+.split .spec-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.split .sys{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.split .road{margin-top:10px}
+.stick{position:sticky;top:14vh}
+@media(max-width:860px){.split,.split.rev,.split.herow{grid-template-columns:1fr}.stick{position:static}.split.rev .frame{order:-1}.split.herow .stick{order:-1}}
+
+/* cyborg crew */
+.avw{width:140px;margin:0 auto 14px}
+.cy{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,31,61,.45));transition:filter .3s,transform .3s}
+a.pilot:hover .cy{filter:drop-shadow(0 0 14px rgba(125,249,255,.8));transform:translateY(-4px) scale(1.04)}
+.cy .blinkE{animation:cyb 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cyb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.cy .pulse{animation:cyp 1.7s ease-in-out infinite}
+@keyframes cyp{50%{opacity:.3}}
+.cy .scan{animation:cys 2.2s ease-in-out infinite alternate}
+@keyframes cys{to{transform:translateX(40px)}}
+.cy .spin{animation:cyr 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cyr{to{transform:rotate(360deg)}}
+.cy .spark{animation:cyk .9s steps(2) infinite}
+@keyframes cyk{50%{opacity:0}}
+
 /* ticker */
 .ticker{border-block:1px solid var(--line);background:#0c0710;overflow:hidden;white-space:nowrap;padding:10px 0;font-size:14px;letter-spacing:.25em;color:var(--red);text-transform:uppercase}
 .ticker div{display:inline-block;animation:tk 32s linear infinite}
@@ -113,18 +151,6 @@ p.lead{max-width:720px;color:#cfc9d6;font-size:19px}
 .card .v small{font-size:18px;color:var(--red);margin-left:4px}
 .card p{font-size:15px;color:#b9b2c2}
 .card .id{position:absolute;top:10px;right:14px;color:var(--red);font-size:12px;opacity:.7}
-
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:40px}
-.gal figure{position:relative;overflow:hidden;border:1px solid var(--line);background:#000;cursor:zoom-in}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:saturate(1.1)}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;left:0;bottom:0;padding:8px 14px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;background:linear-gradient(90deg,#000c,transparent);color:var(--cyan)}
-.g1{grid-column:span 7;aspect-ratio:16/9}.g2{grid-column:span 5;aspect-ratio:auto}
-.g3{grid-column:span 5}.g4{grid-column:span 7;aspect-ratio:2/1}
-@media(max-width:760px){.gal figure{grid-column:span 12!important;aspect-ratio:4/3!important}}
-.lb{position:fixed;inset:0;z-index:200;background:#000e;display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
-.lb.on{display:flex}.lb img{max-height:90vh;border:1px solid var(--red);box-shadow:0 0 80px rgba(255,31,61,.5)}
 
 /* blueprint */
 .bp{background:#06101a;background-image:linear-gradient(rgba(125,249,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(125,249,255,.08) 1px,transparent 1px);background-size:40px 40px;border-block:1px solid rgba(125,249,255,.3)}
@@ -184,7 +210,6 @@ footer .big{font-family:var(--disp);font-weight:900;color:var(--red);font-size:2
   <ul>
     <li><a href="#about">Mission</a></li>
     <li><a href="#specs">Specs</a></li>
-    <li><a href="#gallery">Concept</a></li>
     <li><a href="#systems">Systems</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#team">Crew</a></li>
@@ -217,14 +242,15 @@ footer .big{font-family:var(--disp);font-weight:900;color:var(--red);font-size:2
     <p class="lead">SP3 isn't a kit and it isn't a render farm. It's a real, full-scale single-wheel electric vehicle prototype — frame welded, pack assembled, wiring run and controller programmed by four engineering students.</p>
     <p class="lead" style="margin-top:16px">The rider sits <em style="color:var(--red);font-style:normal">inside</em> the wheel's silhouette, balance comes from sensing tilt, and every subsystem is something we broke, fixed and learned from.</p>
   </div>
-  <div class="reveal">
-    <div class="frame"><img src="img/side.png" alt="SP3 side profile concept"><div class="cap"><span>FIG.01 — Side profile</span><span>Concept art</span></div></div>
+  <div>
+    <div class="frame"><img id="aboutImg" src="img/side.png" alt="SP3 side profile concept"><div class="cap"><span>FIG.01 — Side profile</span><span>Concept art</span></div></div>
   </div>
 </div></section>
 
 <section id="specs" class="specs"><div class="wrap">
   <div class="reveal"><div class="sec-tag">Transmission 02</div><h2>Vital statistics</h2>
   <p class="lead">Real numbers from the real build.</p></div>
+  <div class="split"><div class="frame"><div class="slot" id="frontSlot" style="aspect-ratio:1199/1312"></div><div class="cap"><span>FIG.02 — Rear</span><span>Concept art</span></div></div>
   <div class="spec-grid">
     <div class="card reveal"><span class="id">A-01</span><div class="k">Motor</div><div class="v" data-n="2000">0<small>W</small></div><p>17-inch BLDC hub motor, 100/80-17 tyre. Direct drive, no chain.</p></div>
     <div class="card reveal"><span class="id">A-02</span><div class="k">Pack voltage</div><div class="v" data-n="72">0<small>V</small></div><p>20s5p custom Li-ion, 84V max. Around 1000 Wh from 2800 mAh cells with a 20s BMS.</p></div>
@@ -233,44 +259,41 @@ footer .big{font-family:var(--disp);font-weight:900;color:var(--red);font-size:2
     <div class="card reveal"><span class="id">A-05</span><div class="k">Control loop</div><div class="v">50–200<small>Hz</small></div><p>MPU6500 IMU, complementary filtering, deadzones and speed caps.</p></div>
     <div class="card reveal"><span class="id">A-06</span><div class="k">Controller</div><div class="v">60–84<small>V</small></div><p>EV controller with analog throttle and reverse. Driven by a DAC, not PWM.</p></div>
   </div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
-  <div class="reveal"><div class="sec-tag">Transmission 03</div><h2>Concept gallery</h2>
-  <p class="lead">Where SP3 is headed: concept art of the final form. Click to enlarge.</p></div>
-  <div class="gal">
-    <figure class="g1 reveal"><img src="img/hero.png" alt="Three-quarter view"><figcaption>Three-quarter</figcaption></figure>
-    <figure class="g2 reveal"><img src="img/front.png" alt="Front view"><figcaption>Front</figcaption></figure>
-    <figure class="g3 reveal"><img src="img/rear.png" alt="Rear view"><figcaption>Rear</figcaption></figure>
-    <figure class="g4 reveal"><img src="img/side.png" alt="Side view"><figcaption>Profile</figcaption></figure>
   </div>
 </div></section>
 
 <section class="bp"><div class="wrap">
   <div class="reveal"><div class="sec-tag">Schematic</div><h2>Top-down scan</h2></div>
   <div class="bp-img reveal">
-    <img src="img/top.png" alt="Top-down view of SP3">
+    <img id="bpImg" src="img/top.png" alt="Top-down view of SP3">
     <span class="tick t1">STEERING / HMI</span><span class="tick t2">BATTERY BAY ⚡</span><span class="tick t3">TAIL LIGHT ARRAY</span>
   </div>
 </div></section>
 
 <section id="systems"><div class="wrap">
   <div class="reveal"><div class="sec-tag">Transmission 04</div><h2>Under the shell</h2></div>
+  <div class="split rev"><div class="side">
   <div class="sys">
     <div class="card reveal"><h3>Power</h3><ul><li>20s5p Li-ion pack</li><li>20s BMS · 84V charger</li><li>High-current wiring</li><li>12V → 5V buck converters</li></ul></div>
     <div class="card reveal"><h3>Brains</h3><ul><li>Arduino UNO R3</li><li>MPU6500 6-axis IMU</li><li>MCP4725 DAC throttle</li><li>Embedded C</li></ul></div>
     <div class="card reveal"><h3>Body</h3><ul><li>1" stainless tube frame</li><li>MIG welded</li><li>Designed in Fusion 360</li><li>Suspension: not yet</li></ul></div>
   </div>
   <div class="term reveal" id="term" aria-label="Simulated boot log"></div>
+  </div>
+  <div class="frame"><div class="slot" id="rearSlot" style="aspect-ratio:1199/1312"></div><div class="cap"><span>FIG.03 — Front</span><span>Concept art</span></div></div>
+  </div>
 </div></section>
 
 <section id="roadmap" class="specs"><div class="wrap">
   <div class="reveal"><div class="sec-tag">Transmission 05</div><h2>Flight plan</h2></div>
+  <div class="split herow">
   <div class="road">
     <div class="step done reveal"><div class="st">COMPLETE</div><h4>Motor &amp; battery testing</h4><p>Hub motor and pack validated, high-power wiring done, safety tests passed.</p></div>
     <div class="step done reveal"><div class="st">COMPLETE</div><h4>Chassis &amp; tilt-controlled drive</h4><p>Frame welded, DAC analog throttle, IMU filtering, tilt-based drive running.</p></div>
     <div class="step now reveal"><div class="st">IN PROGRESS</div><h4>VESC upgrade &amp; true balancing</h4><p>Moving to a VESC-class controller with real PID torque control and Madgwick/Kalman fusion at 500–1000 Hz. Today's build is tilt-controlled, not yet self-balancing.</p></div>
     <div class="step reveal"><div class="st">NEXT</div><h4>Cockpit &amp; weatherproofing</h4><p>Raspberry Pi telemetry and digital cluster, Bluetooth diagnostics, water-resistant enclosure, tilt-cutoff and redundant safety.</p></div>
+  </div>
+  <div class="stick"><div class="slot" id="heroSlot" style="aspect-ratio:1448/1086"></div></div>
   </div>
 </div></section>
 
@@ -278,10 +301,43 @@ footer .big{font-family:var(--disp);font-weight:900;color:var(--red);font-size:2
   <div class="reveal"><div class="sec-tag">Transmission 06</div><h2>The crew</h2>
   <p class="lead">Four AI/ML engineering students: welding, batteries, embedded code, control logic and testing.</p></div>
   <div class="team">
-    <a class="pilot reveal" data-id="kadarla"><div class="av"><span>S</span></div><h5>Kadarla Shanmukha Siva Raja Chari</h5><p class="go">Profile ↗</p></a>
-    <a class="pilot reveal" data-id="pratheek-bk"><div class="av"><span>P</span></div><h5>Pratheek B K</h5><p class="go">Profile ↗</p></a>
-    <a class="pilot reveal" data-id="pratheek-sy"><div class="av"><span>P</span></div><h5>Pratheek S Y</h5><p class="go">Profile ↗</p></a>
-    <a class="pilot reveal" data-id="pruthviraj"><div class="av"><span>P</span></div><h5>V Pruthviraj Gowda</h5><p class="go">Profile ↗</p></a>
+    <a class="pilot reveal" data-id="kadarla" aria-label="Kadarla Shanmukha Siva Raja Chari on GitHub" title="Kadarla Shanmukha Siva Raja Chari — GitHub"><div class="avw"><svg class="cy" viewBox="0 0 120 140" aria-hidden="true"><path d="M6 140 L16 112 Q60 96 104 112 L114 140Z" fill="#1b1522" stroke="#ff1f3d" stroke-width="1.5"/><circle cx="26" cy="124" r="2.6" fill="#9a97a6"/><circle cx="94" cy="124" r="2.6" fill="#9a97a6"/>
+<rect x="50" y="94" width="20" height="18" fill="#2a2333"/><path d="M54 98v12M60 98v12M66 98v12" stroke="#ff1f3d" stroke-width="2"/>
+<rect x="26" y="26" width="68" height="72" rx="18" fill="#f3f1ee" stroke="#c9c6cf" stroke-width="2"/>
+<rect x="15" y="54" width="11" height="26" rx="4" fill="#ff1f3d"/><rect x="94" y="54" width="11" height="26" rx="4" fill="#ff1f3d"/>
+<rect x="34" y="46" width="52" height="24" rx="11" fill="#07060a"/>
+<clipPath id="cz1"><rect x="34" y="46" width="52" height="24" rx="11"/></clipPath>
+<g clip-path="url(#cz1)"><rect class="scan" x="36" y="46" width="12" height="24" fill="#7df9ff" style="filter:drop-shadow(0 0 4px #7df9ff)"/></g>
+<path d="M44 84h32" stroke="#14101a" stroke-width="3" stroke-linecap="round"/><path d="M50 84v6M58 84v6M66 84v6M74 84v6" stroke="#14101a" stroke-width="2"/>
+<path d="M60 26V8" stroke="#9a97a6" stroke-width="3"/><circle class="pulse" cx="60" cy="7" r="5" fill="#ff1f3d" style="filter:drop-shadow(0 0 5px #ff1f3d)"/></svg></div><h5>Kadarla Shanmukha Siva Raja Chari</h5></a>
+    <a class="pilot reveal" data-id="pratheek-bk" aria-label="Pratheek B K on GitHub" title="Pratheek B K — GitHub"><div class="avw"><svg class="cy" viewBox="0 0 120 140" aria-hidden="true"><path d="M6 140 L16 112 Q60 96 104 112 L114 140Z" fill="#1b1522" stroke="#ff1f3d" stroke-width="1.5"/><circle cx="26" cy="124" r="2.6" fill="#9a97a6"/><circle cx="94" cy="124" r="2.6" fill="#9a97a6"/>
+<rect x="50" y="94" width="20" height="18" fill="#2a2333"/>
+<path d="M46 24 L48 6 L56 24ZM56 24 L60 0 L66 24ZM66 24 L72 8 L74 24Z" fill="#ff1f3d" style="filter:drop-shadow(0 0 4px #ff1f3d)"/>
+<path d="M30 40 L46 24 H74 L90 40 V84 L76 100 H44 L30 84Z" fill="#1b1522" stroke="#f3f1ee" stroke-width="2"/>
+<path d="M30 40 L46 24 H60 V100 H44 L30 84Z" fill="#f3f1ee"/>
+<rect x="37" y="52" width="16" height="6" rx="2" fill="#07060a"/>
+<circle cx="76" cy="56" r="15" fill="#07060a" stroke="#ff1f3d" stroke-width="2"/>
+<circle class="pulse" cx="76" cy="56" r="9" fill="#ff1f3d" style="filter:drop-shadow(0 0 6px #ff1f3d)"/><circle cx="76" cy="56" r="3.5" fill="#07060a"/>
+<circle cx="37" cy="36" r="2.6" fill="#9a97a6"/><circle cx="83" cy="34" r="2.6" fill="#9a97a6"/>
+<path d="M46 82h28M46 88h28M48 94h24" stroke="#9a97a6" stroke-width="2"/></svg></div><h5>Pratheek B K</h5></a>
+    <a class="pilot reveal" data-id="pratheek-sy" aria-label="Pratheek S Y on GitHub" title="Pratheek S Y — GitHub"><div class="avw"><svg class="cy" viewBox="0 0 120 140" aria-hidden="true"><path d="M6 140 L16 112 Q60 96 104 112 L114 140Z" fill="#1b1522" stroke="#ff1f3d" stroke-width="1.5"/><circle cx="26" cy="124" r="2.6" fill="#9a97a6"/><circle cx="94" cy="124" r="2.6" fill="#9a97a6"/>
+<rect x="50" y="94" width="20" height="18" fill="#2a2333"/>
+<path d="M20 70 Q4 92 18 124" stroke="#ff1f3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M28 32 H92 L98 52 V80 L84 100 H36 L22 80 V52Z" fill="#cfcdd6" stroke="#8b8794" stroke-width="2"/>
+<path d="M22 36 Q60 -10 98 36 L98 40 H22Z" fill="#14101a"/><path d="M26 30 L36 40M40 22 L52 40M56 18 L68 40M72 20 L82 40" stroke="#ffd23f" stroke-width="4"/>
+<circle class="blinkE" cx="46" cy="60" r="7" fill="#7df9ff" style="filter:drop-shadow(0 0 5px #7df9ff)"/>
+<circle cx="76" cy="60" r="11" fill="#07060a" stroke="#ff1f3d" stroke-width="2"/><path d="M76 49v22M65 60h22" stroke="#ff1f3d" stroke-width="1.5"/><circle class="pulse" cx="76" cy="60" r="3" fill="#ff1f3d"/>
+<path d="M28 82 H44 V90 H58" stroke="#7df9ff" stroke-width="2" fill="none"/><circle cx="58" cy="90" r="2.4" fill="#7df9ff"/>
+<rect x="56" y="86" width="26" height="8" rx="2" fill="#14101a"/><path d="M62 86v8M68 86v8M74 86v8" stroke="#cfcdd6" stroke-width="1.5"/>
+<path class="spark" d="M101 24l9-6M104 32l11-3M99 15l4-8" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round"/></svg></div><h5>Pratheek S Y</h5></a>
+    <a class="pilot reveal" data-id="pruthviraj" aria-label="V Pruthviraj Gowda on GitHub" title="V Pruthviraj Gowda — GitHub"><div class="avw"><svg class="cy" viewBox="0 0 120 140" aria-hidden="true"><path d="M6 140 L16 112 Q60 96 104 112 L114 140Z" fill="#1b1522" stroke="#ff1f3d" stroke-width="1.5"/><circle cx="26" cy="124" r="2.6" fill="#9a97a6"/><circle cx="94" cy="124" r="2.6" fill="#9a97a6"/>
+<path d="M52 92 V112M68 92 V112" stroke="#9a97a6" stroke-width="5"/><rect x="48" y="96" width="24" height="6" fill="#2a2333"/>
+<path d="M34 80 H86 L80 100 H40Z" fill="#f3f1ee" stroke="#c9c6cf" stroke-width="2"/><path d="M48 86v8M56 86v8M64 86v8M72 86v8" stroke="#14101a" stroke-width="2.5"/>
+<circle cx="60" cy="52" r="36" fill="rgba(125,249,255,.12)" stroke="#7df9ff" stroke-width="2.5"/>
+<path class="pulse" d="M42 36 h12 v8 h12 v-10 h12 M44 50 h14 v-8 M60 50 v6 h16" stroke="#7df9ff" stroke-width="2" fill="none" style="filter:drop-shadow(0 0 3px #7df9ff)"/>
+<circle class="pulse" cx="54" cy="36" r="2.6" fill="#7df9ff"/><circle class="pulse" cx="78" cy="34" r="2.6" fill="#7df9ff"/><circle class="pulse" cx="76" cy="56" r="2.6" fill="#7df9ff"/>
+<circle class="blinkE" cx="48" cy="68" r="6" fill="#f3f1ee"/><circle class="blinkE" cx="72" cy="68" r="6" fill="#f3f1ee"/><circle cx="49" cy="68" r="2.6" fill="#ff1f3d"/><circle cx="73" cy="68" r="2.6" fill="#ff1f3d"/>
+<g class="spin"><circle cx="98" cy="74" r="10" fill="none" stroke="#9a97a6" stroke-width="5" stroke-dasharray="5 3.6"/><circle cx="98" cy="74" r="4" fill="#ff1f3d"/></g></svg></div><h5>V Pruthviraj Gowda</h5></a>
   </div>
   <div class="warn reveal">⚠ WARNING — EV systems punish mistakes (a wrong ground will smoke electronics). Building something like this carries real financial and safety risk. Proceed with respect, protection and a very good fuse.</div>
 </div></section>
@@ -292,7 +348,8 @@ footer .big{font-family:var(--disp);font-weight:900;color:var(--red);font-size:2
   <div style="margin-top:8px">Renders shown are concept art</div>
 </footer>
 
-<div class="lb" id="lb"><img alt=""></div>
+
+<div id="flyer" aria-hidden="true"><div class="streak"></div><div class="L" data-k="hero"><img src="img/hero.png" alt=""></div><div class="L" data-k="side"><img src="img/side.png" alt=""></div><div class="L" data-k="front"><img src="img/front.png" alt=""></div><div class="L" data-k="top"><img src="img/top.png" alt=""></div><div class="L" data-k="rear"><img src="img/rear.png" alt=""></div></div>
 
 <script>
 // reveal on scroll
@@ -306,12 +363,6 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{
   (function f(t){const p=Math.min((t-t0)/1400,1);el.firstChild.nodeValue=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
 }),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
-
-// lightbox
-const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('on')}));
-lb.addEventListener('click',()=>lb.classList.remove('on'));
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 // terminal
 const lines=[
@@ -332,20 +383,79 @@ function run(){let i=0;(function next(){
   term.innerHTML+=lines[i++]+'<br>';setTimeout(next,420);
 })()}
 
-// parallax on hero bike
-const hb=document.querySelector('.hero-bike');
-addEventListener('mousemove',e=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  hb.style.translate=((e.clientX/innerWidth-.5)*-20)+'px 0';
-});
+// ---- one image, flowing between sections as you scroll ----
+(function(){
+  const sel=['.hero-bike','#aboutImg','#frontSlot','#bpImg','#rearSlot','#heroSlot'];
+  const els=sel.map(q=>document.querySelector(q));
+  const F=document.getElementById('flyer');
+  if(!F||els.some(e=>!e))return;
+  document.documentElement.classList.add('fly');
+  const K=['hero','side','front','top','rear'];
+  const L={}; K.forEach(k=>L[k]=F.querySelector('[data-k='+k+']'));
+  const layerOf=['hero','side','rear','top','front','hero'];
+  const streak=F.querySelector('.streak');
+  const win=[[.2,.8],[.25,.75],[.42,.58],[.4,.6],[.47,.53]];   // crossfade window per leg
+  const hold=[0,.28,.28,.28,.28];                              // rest at each stop before moving on
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-// crew profile links — paste URLs here (empty = "coming soon")
+  function tick(now){
+    const y=scrollY, vh=innerHeight, vw=innerWidth;
+    const R=els.map(e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top+y,w:r.width,h:r.height}});
+    // scroll position at which each stop is centred on screen
+    const S=R.map((r,i)=>i?Math.max(1,r.y+r.h/2-vh/2):0);
+    for(let i=1;i<S.length;i++)S[i]=Math.max(S[i],S[i-1]+1);
+
+    let leg=-1,e=0,at=0;
+    for(let i=0;i<5;i++){
+      const a=S[i]+hold[i]*(S[i+1]-S[i]);
+      if(y>=a&&y<S[i+1]){leg=i;e=ease((y-a)/(S[i+1]-a));break}
+    }
+    if(leg<0){at=0;for(let i=0;i<6;i++)if(y>=S[i])at=i}
+
+    // geometry
+    let box,tx=0,rot=0,sc=1,skew=0,flash=1,st=0,bob=0;
+    if(leg<0){const r=R[at];box={x:r.x,y:r.y-y,w:r.w,h:r.h}}
+    else{
+      const a=R[leg],b=R[leg+1],m=(u,v)=>u+(v-u)*e, arc=Math.sin(Math.PI*e);
+      box={x:m(a.x,b.x),y:m(a.y,b.y)-y,w:m(a.w,b.w),h:m(a.h,b.h)};
+      if(leg===0){tx=arc*Math.min(80,vw*.06);rot=-arc*5;sc=1+arc*.06;if(!reduce)bob=Math.sin(now/950)*10*(1-e)}
+      if(leg===1){skew=-10*arc;sc=1+.08*arc;st=arc}                 // riding right -> left
+      if(leg===2){sc=1+.05*arc}
+      if(leg===3){sc=1+.05*arc}
+      if(leg===4){sc=1+.04*arc}
+    }
+    if(leg===-1&&at===0&&!reduce)bob=Math.sin(now/950)*10;
+    F.style.width=box.w+'px';F.style.height=box.h+'px';
+    F.style.transform='translate3d('+(box.x+tx)+'px,'+(box.y+bob)+'px,0) rotate('+rot+'deg) skewX('+skew+'deg) scale('+sc+')';
+    F.style.filter=flash>1?'brightness('+flash+')':'';
+    streak.style.opacity=st;
+
+    // layers
+    const op={hero:0,side:0,front:0,top:0,rear:0}, tf={};
+    if(leg<0)op[layerOf[at]]=1;
+    else{
+      const w=win[leg],r=clamp((e-w[0])/(w[1]-w[0]),0,1);
+      op[layerOf[leg]]=1-r; op[layerOf[leg+1]]=r;
+      if(leg===2){tf.rear='rotate('+(-90*e)+'deg)';tf.top='rotate('+(90*(1-e))+'deg)'}   // tip the bike onto its side
+      if(leg===3){tf.top='rotate('+(-90*e)+'deg)';tf.front='rotate('+(90*(1-e))+'deg)'}   // lay the bike upright
+      if(leg===4){tf.front='rotateY('+(180*e)+'deg)';tf.hero='rotateY('+(-180*(1-e))+'deg)'} // turn around it
+    }
+    K.forEach(k=>{L[k].style.opacity=op[k];L[k].style.transform=tf[k]||''});
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+// crew profile links
 const PROFILES={'kadarla':'https://github.com/yedhava','pratheek-bk':'https://github.com/Prathikgowda33','pratheek-sy':'https://github.com/PratheekShetty007','pruthviraj':'https://github.com/Pruthviii23'};
 document.querySelectorAll('a.pilot').forEach(a=>{
   const url=PROFILES[a.dataset.id];
   if(url){a.href=url;a.target='_blank';a.rel='noopener'}
-  else{a.classList.add('pending');a.addEventListener('click',e=>e.preventDefault());a.querySelector('.go').textContent='Link coming soon'}
+  else{a.classList.add('pending');a.addEventListener('click',e=>e.preventDefault())}
 });
 </script>
+
 </body>
 </html>
